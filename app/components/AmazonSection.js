@@ -1,4 +1,5 @@
-import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import styles from "./AmazonSection.module.css";
 
 // # Keep this announcement server-rendered: the storefront only needs a standard external link.
@@ -24,9 +25,14 @@ export default function AmazonSection() {
 
         {/* # Use the supplied seller storefront and announce that it opens in a new tab. */}
         <div className={styles.destination}>
-          <div className={styles.bag} aria-hidden="true">
-            <ShoppingBag size={36} strokeWidth={1.5} />
-          </div>
+          {/* # Serve the complete Amazon wordmark locally, with white lettering for contrast. */}
+          <Image
+            src="/logo/amazon.svg"
+            alt="Amazon"
+            width={150}
+            height={50}
+            className={styles.amazonLogo}
+          />
           <span className={styles.store}>Meet us on amazon.in</span>
           <a
             className={styles.button}

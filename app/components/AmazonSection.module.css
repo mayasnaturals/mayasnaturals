@@ -76,17 +76,13 @@
   gap: 1rem;
 }
 
-.bag {
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
+/* # Preserve the wordmark proportions and smile without a decorative icon box. */
+.amazonLogo {
+  display: block;
+  width: 150px;
+  height: auto;
   margin-bottom: 0.25rem;
-  border: 1px solid rgba(245, 179, 35, 0.25);
-  border-radius: 24px;
-  background: rgba(245, 179, 35, 0.07);
-  color: var(--accent-gold);
-  transform: rotate(-6deg);
+  object-fit: contain;
 }
 
 .store {
@@ -140,8 +136,8 @@
     align-items: flex-start;
   }
 
-  .bag {
-    display: none;
+  .amazonLogo {
+    width: 130px;
   }
 }
 

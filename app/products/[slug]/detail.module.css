@@ -354,7 +354,10 @@
 }
 
 .thumbnailRow {
+  position: relative;
   display: flex;
+  /* # Keep every thumbnail visible by wrapping larger product galleries. */
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
   overflow-x: auto;
@@ -389,6 +392,22 @@
 .thumbnailImg {
   object-fit: contain;
   padding: 4px;
+}
+
+/* # Desktop always shows every thumbnail; the overflow control is mobile only. */
+.thumbnailMore {
+  display: none;
+}
+
+.thumbnailMoreCount {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 65%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 
@@ -845,6 +864,39 @@
 }
 
 @media (max-width: 768px) {
+  /* # Fit five previews plus +N into one row, even on narrow phones. */
+  .thumbnailRow {
+    flex-wrap: nowrap;
+    overflow-x: hidden;
+  }
+
+  .thumbnailRow .thumbnailWrap {
+    width: min(56px, calc((100% - 40px) / 6));
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .thumbnailExtra {
+    display: none;
+  }
+
+  .thumbnailMore {
+    display: block;
+  }
+
+  /* # Expansion reveals the complete strip for native horizontal scrolling. */
+  .thumbnailRowExpanded {
+    overflow-x: auto;
+  }
+
+  .thumbnailRowExpanded .thumbnailExtra {
+    display: block;
+  }
+
+  .thumbnailRowExpanded .thumbnailMore {
+    display: none;
+  }
+
   .hero {
     padding: 50px 22px 56px;
   }
