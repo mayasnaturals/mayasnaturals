@@ -92,7 +92,8 @@
   }
 }
 
-.bgBlob1, .bgBlob2 {
+.bgBlob1,
+.bgBlob2 {
   position: absolute;
   border-radius: 50%;
   filter: blur(120px);
@@ -110,8 +111,13 @@
   animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 @keyframes pulse {
-  0%, 100% { opacity: 0.15; }
-  50% { opacity: 0.08; }
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.08;
+  }
 }
 
 .bgBlob2 {
@@ -123,7 +129,6 @@
   mix-blend-mode: multiply;
   opacity: 0.05;
 }
-
 
 .container {
   max-width: 80rem;
@@ -159,9 +164,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background-color: rgba(227, 6, 19, 0.05);
-  border: 1px solid rgba(227, 6, 19, 0.15);
-  color: var(--brand-red);
+  background-color: rgba(24, 82, 59, 0.07);
+  border: 1px solid rgba(24, 82, 59, 0.22);
+  color: #18523b;
   border-radius: 9999px;
   font-size: 0.875rem;
   font-weight: 700;
@@ -169,6 +174,16 @@
   letter-spacing: 0.05em;
   align-self: flex-start;
 }
+/* # Evergreen and gold connect the cream/red hero to the Christmas artwork
+   without changing product photography or shared brand color tokens. */
+.christmasGreeting {
+  margin: 0 0 0.25rem;
+  color: #18523b;
+  font-family: Georgia, serif;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  font-style: italic;
+}
+
 .badgeDot {
   width: 0.5rem;
   height: 0.5rem;
@@ -186,10 +201,14 @@
   font-family: var(--font-display);
 }
 @media (min-width: 768px) {
-  .title { font-size: 4.5rem; }
+  .title {
+    font-size: 4.5rem;
+  }
 }
 @media (min-width: 1024px) {
-  .title { font-size: 5rem; }
+  .title {
+    font-size: 5rem;
+  }
 }
 
 .titleHighlight {
@@ -208,7 +227,9 @@
   font-family: var(--font-body);
 }
 @media (min-width: 768px) {
-  .description { font-size: 1.25rem; }
+  .description {
+    font-size: 1.25rem;
+  }
 }
 
 .actions {
@@ -234,7 +255,9 @@
   border: none;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 20px 25px -5px rgba(227, 6, 19, 0.3), 0 10px 10px -5px rgba(227, 6, 19, 0.2);
+  box-shadow:
+    0 20px 25px -5px rgba(227, 6, 19, 0.3),
+    0 10px 10px -5px rgba(227, 6, 19, 0.2);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -286,10 +309,15 @@
   z-index: 10;
 }
 @media (min-width: 768px) {
-  .rightContent { height: 600px; margin-top: 4rem; }
+  .rightContent {
+    height: 600px;
+    margin-top: 4rem;
+  }
 }
 @media (min-width: 1024px) {
-  .rightContent { margin-top: 0; }
+  .rightContent {
+    margin-top: 0;
+  }
 }
 
 .card {
@@ -300,7 +328,9 @@
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   border: 3px solid rgba(255, 255, 255, 0.5);
   backdrop-filter: blur(4px);
-  transition: margin 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease;
+  transition:
+    margin 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.6s ease;
 }
 @media (min-width: 768px) {
   .card {
@@ -315,23 +345,35 @@
   transform: rotate(-8deg) translate(-25%, 15%);
   width: 150px;
 }
-@media (min-width: 768px) { .card1 { width: 300px; } }
+@media (min-width: 768px) {
+  .card1 {
+    width: 300px;
+  }
+}
 
 .card2 {
   z-index: 20;
   transform: rotate(2deg) translate(5%, -15%);
   width: 170px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
   border-color: rgba(255, 255, 255, 0.8);
 }
-@media (min-width: 768px) { .card2 { width: 340px; } }
+@media (min-width: 768px) {
+  .card2 {
+    width: 340px;
+  }
+}
 
 .card3 {
   z-index: 30;
   transform: rotate(12deg) translate(40%, 25%);
   width: 140px;
 }
-@media (min-width: 768px) { .card3 { width: 290px; } }
+@media (min-width: 768px) {
+  .card3 {
+    width: 290px;
+  }
+}
 
 /* Hover Spread Effect */
 .rightContent:hover .card1 {
@@ -347,7 +389,7 @@
 
 .rightContent:hover .card2 {
   margin-top: -20px;
-  box-shadow: 0 45px 80px rgba(0,0,0,0.4);
+  box-shadow: 0 45px 80px rgba(0, 0, 0, 0.4);
 }
 @media (min-width: 768px) {
   .rightContent:hover .card2 {
@@ -384,27 +426,47 @@
   }
 }
 
-.card1Image { background-color: #FFF1E3; }
-.card2Image { background-color: #FDF0E0; }
-.card3Image { background-color: rgba(232, 117, 42, 0.1); }
+.card1Image {
+  background-color: #fff1e3;
+}
+.card2Image {
+  background-color: #fdf0e0;
+}
+.card3Image {
+  background-color: rgba(232, 117, 42, 0.1);
+}
 
 .cardImageText {
   font-weight: 900;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
-.card1ImageText { color: #E8752A; font-size: 1.5rem; transform: rotate(12deg); }
-.card2ImageText { color: #F5A623; font-size: 1.875rem; transform: rotate(-6deg); }
-.card3ImageText { color: #5EAD5E; font-size: 1.25rem; transform: rotate(6deg); }
+.card1ImageText {
+  color: #e8752a;
+  font-size: 1.5rem;
+  transform: rotate(12deg);
+}
+.card2ImageText {
+  color: #f5a623;
+  font-size: 1.875rem;
+  transform: rotate(-6deg);
+}
+.card3ImageText {
+  color: #5ead5e;
+  font-size: 1.25rem;
+  transform: rotate(6deg);
+}
 
 .cardTitle {
   font-weight: 700;
-  color: #2A1A10;
+  color: #2a1a10;
   font-size: 1.125rem;
 }
-.card2 .cardTitle { font-size: 1.25rem; }
+.card2 .cardTitle {
+  font-size: 1.25rem;
+}
 
 .cardPrice {
-  color: #E8752A;
+  color: #e8752a;
   font-weight: 900;
   margin-top: 0.25rem;
 }
@@ -424,5 +486,7 @@
   display: block;
 }
 @media (min-width: 768px) {
-  .wavyBottom svg { height: 60px; }
+  .wavyBottom svg {
+    height: 60px;
+  }
 }

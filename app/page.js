@@ -1,7 +1,8 @@
 import SmoothScroller from "./components/SmoothScroller";
 import HeroSection from "./components/HeroSection";
 import MarqueeBanner from "./components/MarqueeBanner";
-import Link from "next/link";
+import ChristmasMoment from "./components/ChristmasDecorations";
+import WavingSanta from "./components/WavingSanta";
 import CurvedTextSection from "./components/CurvedTextSection";
 import CarouselSection from "./components/CarouselSection";
 import MarqueeSection from "./components/MarqueeSection";
@@ -10,7 +11,7 @@ import CTASection from "./components/CTASection";
 import AmazonSection from "./components/AmazonSection";
 import { getProducts } from "../lib/shopify";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   // Fetch mueslis and makhanas from Shopify
@@ -19,6 +20,9 @@ export default async function Home() {
 
   return (
     <SmoothScroller>
+      {/* # Keep Santa outside the clipped main so he follows the viewport,
+          and mount him only here so other routes never receive this decoration. */}
+      <WavingSanta />
       <main className="overflow-hidden" style={{ background: "#FFF8F0" }}>
         {/* SECTION 1 — Hero with image sequence */}
         <HeroSection />
@@ -31,16 +35,8 @@ export default async function Home() {
           fontSize="0.85rem"
         />
 
-        <Link href="/products/chocolate-protein-muesli?variant=46084069949638" className="block cursor-pointer hover:opacity-90 transition-opacity">
-          <MarqueeBanner
-            text="🚨 LIMITED TIME OFFER: ₹100 OFF CHOCO MUESLI! USE CODE DIWALI AT CHECKOUT - CLICK HERE TO SHOP 🚨"
-            bgColor="#FBB03B"
-            textColor="#000000"
-            speed={55}
-            fontSize="0.9rem"
-            direction="reverse"
-          />
-        </Link>
+        {/* # Replace the expired seasonal offer with a homepage Christmas scene. */}
+        <ChristmasMoment />
 
         {/* SECTION 2 — Product Showcase */}
         <CurvedTextSection products={mueslis} />

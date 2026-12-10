@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" fill="none">
+  <!-- # Corner greenery uses repeated needles rather than raster images. -->
+  <g stroke-linecap="round">
+    <path
+      d="M4 7c102 4 190 44 287 119M7 7c81 5 167 9 275 5M5 7c28 28 54 65 64 115"
+      stroke="#a48243"
+      stroke-width="4"
+    />
+    <g stroke="#245c43" stroke-width="5">
+      <path
+        d="m36 15 9 35m13-28 3 37m22-27 1 39m25-27-3 43m29-31-7 41m30-29-9 43m33-26-10 40m32-24-7 36m29-21-4 29M55 23l32-12M82 33l37-15m-9 27 45-17m-19 29 49-15m-22 30 47-13m-17 29 42-7m-14 25 42-2m-15 19 34 1"
+      />
+      <path
+        d="m40 9 20-8m-1 10 25 18m4-20 22-8m4 10 23 21m7-22 24-8m2 9 20 20m10-19 21-9m5 10 24 17m7-18 25-9M20 27 5 47m24-8 27 6m-20 9L20 77m25-10 23 9m-17 6-13 24m20-10 22 12"
+      />
+    </g>
+    <g stroke="#44825c" stroke-width="2.5">
+      <path
+        d="m42 18 1 23m27-14 1 26m24-18-1 28m26-15-4 29m29-16-8 30m34-16-8 26m32-13-7 24M94 37l25-9m18 30 31-9m20 34 30-7m-4 25 25-2"
+      />
+    </g>
+  </g>
+  <g fill="#bb2434" stroke="#f9e5bb" stroke-width="1">
+    <circle cx="52" cy="44" r="8" />
+    <circle cx="67" cy="47" r="7" />
+    <circle cx="59" cy="58" r="7" />
+    <circle cx="184" cy="72" r="8" />
+    <circle cx="196" cy="80" r="7" />
+    <circle cx="182" cy="87" r="6" />
+  </g>
+  <g fill="#e5bb67">
+    <circle cx="115" cy="53" r="4" />
+    <circle cx="236" cy="109" r="4" />
+    <circle cx="144" cy="16" r="3" />
+  </g>
+</svg>

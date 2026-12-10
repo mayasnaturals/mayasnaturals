@@ -1,0 +1,300 @@
+/* # Hero decorations frame the product and copy, with no pointer interception. */
+.heroDecorations {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sprigLeft,
+.sprigRight {
+  position: absolute;
+  top: -3px;
+  width: clamp(180px, 25vw, 380px);
+  height: auto;
+}
+
+.sprigLeft {
+  left: 0;
+}
+.sprigRight {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* # The ornaments hang at the outer edge rather than crossing headline text. */
+.ornament {
+  position: absolute;
+  top: 68px;
+  right: 9%;
+  width: 44px;
+  height: 50px;
+  border-radius: 48%;
+  transform-origin: 50% -65px;
+  animation: ornamentSway 6s ease-in-out infinite alternate;
+  box-shadow:
+    inset -8px -6px 12px #0002,
+    0 5px 10px #0001;
+}
+
+.ornament::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - 1px);
+  height: 70px;
+  width: 1px;
+  background: #d3b372;
+}
+
+.ornament::after {
+  content: "✧";
+  position: absolute;
+  inset: 4px;
+  display: grid;
+  place-items: center;
+  color: #fff2cb;
+  font-size: 30px;
+  border: 1px solid #ffedbb80;
+  border-radius: 50%;
+}
+
+.ornamentGold {
+  background: radial-gradient(circle at 30% 25%, #ffe8ae, #d3a348 65%, #a6732d);
+}
+
+.ornamentRed {
+  top: 112px;
+  right: 3%;
+  width: 35px;
+  height: 40px;
+  background: radial-gradient(circle at 30% 25%, #f3837e, #b51d31 65%, #7b1428);
+  animation-delay: -3s;
+}
+
+.heroTree {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  width: clamp(65px, 9vw, 145px);
+  height: auto;
+  filter: drop-shadow(0 6px 10px #143c2c20);
+}
+
+/* # A full-width evergreen scene introduces Christmas without replacing the
+   existing product photography or making unapproved pricing/discount claims. */
+.moment {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 350px;
+  padding: 55px 24px 65px;
+  color: #fff8ed;
+  background:
+    radial-gradient(ellipse at 50% 0%, #34715966, transparent 65%), #123e31;
+}
+
+.moment::after {
+  content: "";
+  position: absolute;
+  bottom: -25px;
+  left: -5%;
+  width: 110%;
+  height: 44px;
+  border-radius: 50% 50% 0 0;
+  background: #fff8f0;
+}
+
+.message {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: #efd18c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.message h2 {
+  margin: 0;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: clamp(34px, 4.5vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.message em {
+  color: #efd18c;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.message p {
+  margin: 18px 0 24px;
+  color: #e0e8db;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.shopLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 22px;
+  border: 1px solid #e5c58080;
+  border-radius: 999px;
+  color: #fff8ed;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 180ms ease;
+}
+
+.shopLink:hover {
+  background: #ffffff15;
+}
+.shopLink:focus-visible {
+  outline: 2px solid #efd18c;
+  outline-offset: 5px;
+}
+
+.forestLeft,
+.forestRight {
+  position: absolute;
+  bottom: 5px;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.forestLeft {
+  left: 3%;
+}
+.forestRight {
+  right: 3%;
+  transform: scaleX(-1);
+}
+
+.forestLeft img,
+.forestRight img {
+  width: clamp(90px, 14vw, 200px);
+  height: auto;
+}
+
+.forestLeft img + img,
+.forestRight img + img {
+  width: clamp(65px, 10vw, 140px);
+  margin-left: -50px;
+  opacity: 0.85;
+}
+
+.starOne,
+.starTwo {
+  position: absolute;
+  color: #e8c77e;
+  font-size: 35px;
+  animation: starGlow 4s ease-in-out infinite alternate;
+}
+
+.starOne {
+  left: 26%;
+  top: 30px;
+}
+.starTwo {
+  right: 24%;
+  bottom: 65px;
+  font-size: 22px;
+  animation-delay: -2s;
+}
+
+@keyframes ornamentSway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes starGlow {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* # On small screens, trees become a bottom border with their own clearance,
+   leaving the message and shopping link unobscured at narrow phone widths. */
+@media (max-width: 767px) {
+  .moment {
+    padding: 42px 24px 150px;
+  }
+  .forestLeft {
+    left: -12px;
+  }
+  .forestRight {
+    right: -12px;
+  }
+  .forestLeft img,
+  .forestRight img {
+    width: 100px;
+  }
+  .forestLeft img + img,
+  .forestRight img + img {
+    width: 75px;
+    margin-left: -24px;
+  }
+  .starOne {
+    left: 6%;
+    top: 20px;
+    font-size: 22px;
+  }
+  .starTwo {
+    right: 35%;
+    bottom: 54px;
+  }
+  .ornament {
+    top: 38px;
+    right: 12%;
+    width: 28px;
+    height: 32px;
+  }
+  .ornamentRed {
+    top: 65px;
+    right: 4%;
+    width: 24px;
+    height: 28px;
+  }
+  .ornament::after {
+    font-size: 20px;
+  }
+  .heroTree {
+    left: auto;
+    right: 6px;
+    bottom: 16px;
+    width: 85px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ornament,
+  .starOne,
+  .starTwo {
+    animation: none;
+  }
+  .shopLink {
+    transition: none;
+  }
+}

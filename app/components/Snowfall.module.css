@@ -1,0 +1,10 @@
+/* # The canvas sits outside page content, never intercepting links or gestures. */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}

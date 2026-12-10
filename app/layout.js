@@ -2,7 +2,8 @@ import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import StorefrontWelcome from "./components/StorefrontWelcome";
+import Snowfall from "./components/Snowfall";
+import ChristmasMusic from "./components/ChristmasMusic";
 import { Providers } from "./providers";
 
 const inter = Inter({
@@ -33,16 +34,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${outfit.variable}`}
-    >
+    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
       <body className="antialiased">
         <Providers>
-          {/* # Complete the Diwali welcome before starting the sale popup timer. */}
-          <StorefrontWelcome />
+          {/* # Keep snow outside page animation containers so it stays fixed
+              and continues across public storefront routes. */}
+          <Snowfall />
+          <ChristmasMusic />
           <Navbar />
-          <main style={{ paddingTop: '150px' }}>{children}</main>
+          <main style={{ paddingTop: "150px" }}>{children}</main>
           <Footer />
         </Providers>
       </body>

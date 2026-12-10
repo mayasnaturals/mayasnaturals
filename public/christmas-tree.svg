@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" fill="none">
+  <!-- # Layered evergreen, snow caps, a gold ribbon and baubles form a reusable transparent illustration. -->
+  <ellipse cx="120" cy="324" rx="108" ry="12" fill="#dce8df" opacity=".55" />
+  <path d="M108 273h24v48h-24z" fill="#79513a" />
+  <path d="m120 83 99 211H21L120 83Z" fill="#124c3c" />
+  <path d="m120 63 81 166H39L120 63Z" fill="#1b6249" />
+  <path d="m120 33 62 137H58l62-104Z" fill="#267557" />
+  <path
+    d="m120 33 20 44-20-7-20 7 20-44ZM75 127l-17 10h124l-12-26-13 13-19-5-18 10-23-8-22 6ZM48 211l-9 18h162l-12-25-19 12-25-7-23 10-24-11-24 10-26-7ZM30 275l-9 19h198l-9-19-23 8-24-8-27 10-27-9-27 8-25-9-27 7Z"
+    fill="#fff9ed"
+  />
+  <path
+    d="M90 104c22 18 46 24 77 22M65 179c40 24 77 30 121 24M47 249c51 25 94 29 153 19"
+    stroke="#e7bd67"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <g fill="#c62637" stroke="#ffe1a2" stroke-width="1.5">
+    <circle cx="107" cy="99" r="7" />
+    <circle cx="147" cy="151" r="9" />
+    <circle cx="85" cy="188" r="8" />
+    <circle cx="157" cy="241" r="10" />
+    <circle cx="67" cy="261" r="9" />
+  </g>
+  <g fill="#f1ce7f">
+    <circle cx="127" cy="192" r="5" />
+    <circle cx="115" cy="260" r="6" />
+    <circle cx="95" cy="145" r="5" />
+    <circle cx="173" cy="278" r="5" />
+  </g>
+  <path
+    d="m120 3 7 16 18 2-14 12 4 18-15-9-16 9 4-18-13-12 18-2 7-16Z"
+    fill="#f3cd76"
+    stroke="#fff0bd"
+    stroke-width="2"
+  />
+  <rect x="143" y="289" width="53" height="34" rx="3" fill="#bc2636" />
+  <path d="M166 289h8v34h-8z" fill="#e9c57c" />
+  <path
+    d="M170 288c-28-1-22-21-9-12l9 12Zm0 0c28-1 22-21 9-12l-9 12Z"
+    stroke="#e9c57c"
+    stroke-width="4"
+  />
+  <rect x="54" y="300" width="43" height="24" rx="2" fill="#e9c57c" />
+  <path d="M72 300h7v24h-7z" fill="#bc2636" />
+</svg>

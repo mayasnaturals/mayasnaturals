@@ -7,7 +7,6 @@ import { useCart } from "@/context/CartContext";
 import { useCustomer } from "@/context/CustomerContext";
 import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
-import DiwaliGarland from "./DiwaliGarland";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,10 +15,12 @@ export default function Navbar() {
   const { customer } = useCustomer();
   const router = useRouter();
   const pathname = usePathname();
-  
-  const isSpecialPage = pathname?.startsWith('/partner-portal') || pathname?.startsWith('/admin-s3cr3t-p4n3l-8891');
 
-  if (pathname?.startsWith('/admin-s3cr3t-p4n3l-8891')) {
+  const isSpecialPage =
+    pathname?.startsWith("/partner-portal") ||
+    pathname?.startsWith("/admin-s3cr3t-p4n3l-8891");
+
+  if (pathname?.startsWith("/admin-s3cr3t-p4n3l-8891")) {
     return null;
   }
 
@@ -68,48 +69,52 @@ export default function Navbar() {
       {!isSpecialPage && (
         <div
           className="absolute top-0 left-0 w-full overflow-hidden z-[101] flex items-center bg-white"
-        style={{
-          height: '36px',
-          borderBottom: '1px solid rgba(227, 6, 19, 0.1)'
-        }}
-      >
-        <div className="animate-marquee">
-          <div className="marquee-content">
-            {[...Array(8)].map((_, i) => (
-              <h2
-                key={`m1-${i}`}
-                className="m-0 font-black tracking-wider"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '0.85rem',
-                  color: 'var(--brand-red)',
-                  lineHeight: 1,
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                FREE DELIVERY ON ORDERS ABOVE ₹499 &nbsp;&nbsp;•&nbsp;&nbsp; USE CODE <span style={{background: 'linear-gradient(135deg, #D4145A 0%, #FBB03B 100%)', color: '#FFFFFF', padding: '2px 12px', borderRadius: '12px', margin: '0 4px', fontWeight: '900', boxShadow: '0 2px 5px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.1)', border: '1px solid rgba(0,0,0,0.05)', textShadow: '0 1px 2px rgba(0,0,0,0.2)'}}>DIWALI</span> FOR 5% OFF ENTIRE ORDER
-              </h2>
-            ))}
-          </div>
-          <div className="marquee-content">
-            {[...Array(8)].map((_, i) => (
-              <h2
-                key={`m2-${i}`}
-                className="m-0 font-black tracking-wider"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '0.85rem',
-                  color: 'var(--brand-red)',
-                  lineHeight: 1,
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                FREE DELIVERY ON ORDERS ABOVE ₹499 &nbsp;&nbsp;•&nbsp;&nbsp; USE CODE <span style={{background: 'linear-gradient(135deg, #D4145A 0%, #FBB03B 100%)', color: '#FFFFFF', padding: '2px 12px', borderRadius: '12px', margin: '0 4px', fontWeight: '900', boxShadow: '0 2px 5px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.1)', border: '1px solid rgba(0,0,0,0.05)', textShadow: '0 1px 2px rgba(0,0,0,0.2)'}}>DIWALI</span> FOR 5% OFF ENTIRE ORDER
-              </h2>
-            ))}
+          style={{
+            height: "36px",
+            borderBottom: "1px solid rgba(227, 6, 19, 0.1)",
+          }}
+        >
+          <div className="animate-marquee">
+            <div className="marquee-content">
+              {[...Array(8)].map((_, i) => (
+                <h2
+                  key={`m1-${i}`}
+                  className="m-0 font-black tracking-wider"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "0.85rem",
+                    color: "var(--brand-red)",
+                    lineHeight: 1,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  FREE DELIVERY ON ORDERS ABOVE &#8377;499
+                  &nbsp;&nbsp;&bull;&nbsp;&nbsp; REAL INGREDIENTS. EVERYDAY
+                  GOODNESS.
+                </h2>
+              ))}
+            </div>
+            <div className="marquee-content">
+              {[...Array(8)].map((_, i) => (
+                <h2
+                  key={`m2-${i}`}
+                  className="m-0 font-black tracking-wider"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "0.85rem",
+                    color: "var(--brand-red)",
+                    lineHeight: 1,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  FREE DELIVERY ON ORDERS ABOVE &#8377;499
+                  &nbsp;&nbsp;&bull;&nbsp;&nbsp; REAL INGREDIENTS. EVERYDAY
+                  GOODNESS.
+                </h2>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
       )}
 
       <header
@@ -117,16 +122,28 @@ export default function Navbar() {
         style={{
           top: isScrolled || isSpecialPage ? "0" : "36px",
           padding: isScrolled ? "1.5rem 0" : "2rem 0",
-          transition: "top 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease",
-          background: isScrolled ? "rgba(227, 6, 19, 0.95)" : "var(--brand-red)",
-          backdropFilter: isScrolled ? "blur(20px) saturate(1.5)" : "blur(12px) saturate(1.2)",
-          WebkitBackdropFilter: isScrolled ? "blur(20px) saturate(1.5)" : "blur(12px) saturate(1.2)",
-          borderBottom: isScrolled ? "none" : "1px solid rgba(255, 255, 255, 0.1)"
+          transition:
+            "top 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease",
+          background: isScrolled
+            ? "rgba(227, 6, 19, 0.95)"
+            : "var(--brand-red)",
+          backdropFilter: isScrolled
+            ? "blur(20px) saturate(1.5)"
+            : "blur(12px) saturate(1.2)",
+          WebkitBackdropFilter: isScrolled
+            ? "blur(20px) saturate(1.5)"
+            : "blur(12px) saturate(1.2)",
+          borderBottom: isScrolled
+            ? "none"
+            : "1px solid rgba(255, 255, 255, 0.1)",
         }}
       >
         <div className="navbar-inner">
           {/* Logo (Left) */}
-          <Link href="/" className="navbar-logo relative w-[130px] md:w-[160px] h-[50px] flex items-center">
+          <Link
+            href="/"
+            className="navbar-logo relative w-[130px] md:w-[160px] h-[50px] flex items-center"
+          >
             <Image
               src="/logo.png"
               alt="Maya"
@@ -149,10 +166,18 @@ export default function Navbar() {
 
           {/* Icons (Right) */}
           <div className="navbar-actions">
-            <button onClick={handleAccountClick} aria-label="Account" className="navbar-icon-btn">
+            <button
+              onClick={handleAccountClick}
+              aria-label="Account"
+              className="navbar-icon-btn"
+            >
               <User className="w-5 h-5" strokeWidth={2.5} />
             </button>
-            <button onClick={() => setIsCartOpen(true)} aria-label="Cart" className="navbar-cart-btn">
+            <button
+              onClick={() => setIsCartOpen(true)}
+              aria-label="Cart"
+              className="navbar-cart-btn"
+            >
               <ShoppingBag className="w-5 h-5" strokeWidth={2.5} />
               <span className="navbar-cart-badge">{cartCount}</span>
             </button>
@@ -165,8 +190,6 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-        {/* # Keep the festive decoration on the storefront header only. */}
-        {!isSpecialPage && <DiwaliGarland />}
       </header>
 
       {/* Mobile Menu Overlay */}
@@ -174,7 +197,14 @@ export default function Navbar() {
         <div className="navbar-mobile-overlay" style={{ zIndex: 1000 }}>
           <div className="navbar-mobile-top">
             <span className="navbar-logo">
-              <Image src="/logo.png" alt="Maya" width={200} height={80} className="w-[160px] h-auto object-contain" priority />
+              <Image
+                src="/logo.png"
+                alt="Maya"
+                width={200}
+                height={80}
+                className="w-[160px] h-auto object-contain"
+                priority
+              />
             </span>
             <button
               onClick={() => setIsMobileMenuOpen(false)}
@@ -197,11 +227,23 @@ export default function Navbar() {
             ))}
           </nav>
           <div className="navbar-mobile-actions">
-            <button onClick={() => { setIsMobileMenuOpen(false); handleAccountClick(); }} className="navbar-mobile-action-btn">
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                handleAccountClick();
+              }}
+              className="navbar-mobile-action-btn"
+            >
               <User className="w-5 h-5" strokeWidth={2.5} />
               <span>{customer ? "Account" : "Login"}</span>
             </button>
-            <button onClick={() => { setIsMobileMenuOpen(false); setIsCartOpen(true); }} className="navbar-mobile-action-btn">
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsCartOpen(true);
+              }}
+              className="navbar-mobile-action-btn"
+            >
               <ShoppingBag className="w-5 h-5" strokeWidth={2.5} />
               <span>Cart ({cartCount})</span>
             </button>

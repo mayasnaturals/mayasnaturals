@@ -1,0 +1,59 @@
+/* # Stay above the snow and below cart/modal layers. Safe-area offsets keep
+   the control reachable on phones without covering the home indicator. */
+.control {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 11px 15px;
+  border: 1px solid #dfc48b;
+  border-radius: 999px;
+  color: #fff8ed;
+  background: #123e31;
+  box-shadow: 0 4px 22px #102e332b;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.control:hover {
+  background: #1d5843;
+}
+.control:focus-visible {
+  outline: 3px solid #d5aa54;
+  outline-offset: 4px;
+}
+.status {
+  color: #efd18c;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/* # Phones use a circular speaker-only control. The button's existing aria-label
+   still announces its action when the visible label and status are hidden. */
+@media (max-width: 767px) {
+  .control {
+    right: max(12px, env(safe-area-inset-right));
+    width: 46px;
+    height: 46px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .control span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
+}

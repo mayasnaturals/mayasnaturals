@@ -1,0 +1,76 @@
+/* # Fixed positioning anchors Santa to the viewport throughout the homepage.
+   Keep below cart/menu overlays and leave all underlying content clickable. */
+.santa {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 115;
+  width: clamp(108px, 12vw, 165px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.santa svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 5px #123e3124);
+}
+
+.greeting {
+  display: block;
+  width: max-content;
+  margin: 0 auto 5px;
+  padding: 7px 11px;
+  border: 1px solid #dfc48b;
+  border-radius: 12px 12px 12px 2px;
+  color: #fff8ed;
+  background: #123e31;
+  box-shadow: 0 3px 10px #123e3114;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 600;
+}
+
+/* # Use view-box coordinates for a stable shoulder pivot across SVG sizes.
+   Each burst contains two waves followed by a rest, rather than frantic motion. */
+.wavingArm {
+  transform-box: view-box;
+  transform-origin: 145px 132px;
+  animation: santaWave 3.5s ease-in-out infinite;
+}
+
+@keyframes santaWave {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(-15deg);
+  }
+  20%,
+  40% {
+    transform: rotate(12deg);
+  }
+}
+
+/* # A smaller mobile footprint leaves room for the music control opposite it. */
+@media (max-width: 480px) {
+  .santa {
+    left: max(8px, env(safe-area-inset-left));
+    width: 100px;
+  }
+  .greeting {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wavingArm {
+    animation: none;
+  }
+}
