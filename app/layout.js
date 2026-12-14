@@ -35,7 +35,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
-      <body className="antialiased">
+      {/* # Grammarly adds data-gr-* attributes before hydration. Tolerate those
+          body-only differences; descendant hydration checks remain enabled. */}
+      <body className="antialiased" suppressHydrationWarning>
         <Providers>
           {/* # Keep snow outside page animation containers so it stays fixed
               and continues across public storefront routes. */}

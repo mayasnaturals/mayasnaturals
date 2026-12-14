@@ -40,7 +40,6 @@ export default function CTASection() {
           viewport={{ once: true, margin: "-20%" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="justify-center"
-
         >
           <h2
             className="text-4xl md:text-8xl lg:text-[9rem] font-display font-black uppercase tracking-tighter leading-[0.85] mb-6"
@@ -74,7 +73,10 @@ export default function CTASection() {
         </motion.p>
 
         {/* # Let the paragraph margin provide the button gap instead of stacking two margins. */}
+        {/* # A browser extension injects jf-ext-button-ct on this button before
+            hydration. Keep the escape hatch local to the affected element. */}
         <motion.button
+          suppressHydrationWarning
           className="group relative rounded-full font-display font-black text-xl md:text-2xl uppercase tracking-widest overflow-hidden cursor-pointer"
           style={{
             background: "linear-gradient(135deg, #E8752A, #F5A623)",
@@ -95,7 +97,10 @@ export default function CTASection() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <Link className="relative z-10 flex items-center gap-4" href="/products">
+          <Link
+            className="relative z-10 flex items-center gap-4"
+            href="/products"
+          >
             Shop Now
             <svg
               width="24"
@@ -117,6 +122,6 @@ export default function CTASection() {
           />
         </motion.button>
       </div>
-    </section >
+    </section>
   );
 }

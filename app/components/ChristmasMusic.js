@@ -92,7 +92,10 @@ export default function ChristmasMusic() {
         onPause={() => setIsPlaying(false)}
         onError={() => setIsPlaying(false)}
       />
+      {/* # Browser extensions add jf-ext-button-ct before React hydrates.
+          Scope the attribute-warning escape hatch to this affected control. */}
       <button
+        suppressHydrationWarning
         type="button"
         data-christmas-music
         className={styles.control}

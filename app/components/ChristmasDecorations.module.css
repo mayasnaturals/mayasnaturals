@@ -147,6 +147,47 @@
   line-height: 1.6;
 }
 
+/* # A gold coupon panel sits between the seasonal message and shopping link.
+   Wrapping preserves the offer and checkout code on narrow phone screens. */
+.couponOffer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 24px;
+  padding: 12px 18px;
+  border: 1px dashed #efd18c99;
+  border-radius: 12px;
+  color: #fff8ed;
+  background: #ffffff0a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.couponOffer strong {
+  color: #efd18c;
+}
+
+.couponCode {
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.couponCode code {
+  display: inline-block;
+  margin: 0 3px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #123e31;
+  background: #efd18c;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
 .shopLink {
   display: inline-flex;
   align-items: center;

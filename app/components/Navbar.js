@@ -173,7 +173,10 @@ export default function Navbar() {
             >
               <User className="w-5 h-5" strokeWidth={2.5} />
             </button>
+            {/* # Tolerate the jf-ext-button-ct attribute injected by a browser
+                extension on this specific button before hydration. */}
             <button
+              suppressHydrationWarning
               onClick={() => setIsCartOpen(true)}
               aria-label="Cart"
               className="navbar-cart-btn"
